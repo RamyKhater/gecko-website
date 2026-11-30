@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gecko Admin — Content</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="gecko-tokens.css">
+<link rel="stylesheet" href="ds/geckoui/components/bundle.css">
+<script src="ds/geckoui/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#22714A}a:hover{color:#07543F}
+</style>
+</helmet>
+<div data-theme="light" style="width: 100%; min-height: 900px; display: flex; flex-wrap: wrap; background: var(--bg-raised); color: var(--text-primary); font-family: var(--font-sans);">
+<aside style="flex: 1 1 232px; max-width: 260px; box-sizing: border-box; background: var(--bg-brand-deep); padding: 24px 16px; display: flex; flex-direction: column; gap: 28px;">
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 0 6px;">
+<x-import component-from-global-scope="GeckoUI.Logo" variant="full" tone="dark" height="{{logoH}}"></x-import>
+<span style="font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-on-brand-accent);">Admin</span>
+</div>
+<nav aria-label="Admin" style="display: flex; flex-direction: column; gap: 4px;"><a href="AdminLeads.dc.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 14px; border-radius: 10px; text-decoration: none; font-size: 15px; font-weight: 500; color: var(--text-on-brand-muted);"><x-import component-from-global-scope="GeckoUI.Icon" name="mail" size="{{iconS}}"></x-import>Leads</a><a href="AdminContent.dc.html" aria-current="page" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 14px; border-radius: 10px; text-decoration: none; font-size: 15px; font-weight: 500; background: var(--forest-700); color: var(--white);"><x-import component-from-global-scope="GeckoUI.Icon" name="layers" size="{{iconS}}"></x-import>Content</a><a href="AdminSettings.dc.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 14px; border-radius: 10px; text-decoration: none; font-size: 15px; font-weight: 500; color: var(--text-on-brand-muted);"><x-import component-from-global-scope="GeckoUI.Icon" name="menu" size="{{iconS}}"></x-import>Settings</a></nav>
+<div style="margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 12px 6px 0; border-top: 1px solid rgba(207,230,217,0.16);">
+<span style="width: 36px; height: 36px; border-radius: 9999px; background: var(--mint-500); color: var(--ink-950); display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700;">RK</span>
+<div style="display: flex; flex-direction: column;"><span style="font-size: 14px; font-weight: 600; color: var(--text-on-brand);">Ramy Khater</span><span style="font-size: 12px; color: var(--text-on-brand-muted);">Admin</span></div>
+</div>
+</aside>
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 28px 32px 40px; display: flex; flex-direction: column; gap: 24px;">
+<header style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between;">
+<h1 style="margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 32px; line-height: 38px; letter-spacing: -0.015em;">Content</h1>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;"><x-import component-from-global-scope="GeckoUI.Button" variant="primary" size="sm" href="AdminEditor.dc.html" icon="arrowRight">{{ctaLabel}}</x-import></div>
+</header>
+<div role="tablist" aria-label="Content type" style="display: flex; gap: 4px; border-bottom: 1px solid var(--border-default);">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button type="button" role="tab" aria-selected="{{t.selected}}" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button></sc-for>
+</div>
+<div style="background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: 16px; overflow: hidden;">
+<div style="display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1.4fr) 110px 100px 96px; gap: 12px; padding: 12px 20px; border-bottom: 1px solid var(--border-default); font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted);"><span>Title</span><span>Team</span><span>Status</span><span>Updated</span><span></span></div>
+<sc-for list="{{items}}" as="i" hint-placeholder-count="4">
+<div style="display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1.4fr) 110px 100px 96px; gap: 12px; align-items: center; padding: 14px 20px; border-bottom: 1px solid var(--border-subtle);">
+<span style="display: flex; align-items: center; gap: 10px; min-width: 0;"><span style="font-size: 15px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{i.title}}</span><sc-if value="{{i.featured}}" hint-placeholder-val="{{ false }}"><span style="font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-accent);">Featured</span></sc-if></span>
+<span><x-import component-from-global-scope="GeckoUI.Tag" tone="{{i.tone}}">{{i.teamLabel}}</x-import></span>
+<span><span style="{{i.pillStyle}}">{{i.statusLabel}}</span></span>
+<span style="font-size: 14px; color: var(--text-secondary);">{{i.updated}}</span>
+<a href="AdminEditor.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 600; color: var(--text-accent); text-decoration: none;">Edit</a>
+</div>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 13px; color: var(--text-muted);">Drafts are only visible here. Published items appear on the website straight away.</p>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+var BASE = 'display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 9999px; font-family: var(--font-sans); font-size: 14px; font-weight: 500; cursor: pointer; ';
+function chip(on) { return BASE + (on ? 'background: var(--forest-700); color: var(--white); border: 1px solid var(--forest-700);' : 'background: var(--bg-surface); color: var(--text-secondary); border: 1px solid var(--border-default);'); }
+var STATUS = { new: { label: 'New', style: 'background: #E9F3EE; color: #22714A;' }, contacted: { label: 'Contacted', style: 'background: #E6F1FB; color: #1D6AA5;' }, won: { label: 'Won', style: 'background: #07543F; color: #FFFFFF;' }, lost: { label: 'Lost', style: 'background: #E9EEEA; color: #3E4B45;' }, draft: { label: 'Draft', style: 'background: #FDF3E1; color: #8A5A00;' }, published: { label: 'Published', style: 'background: #E9F3EE; color: #22714A;' } };
+var PILL = 'display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 9999px; font-size: 12px; font-weight: 600; ';
+var TEAM = { creative: { label: 'AI Creative & Production', tone: 'creative' }, tech: { label: 'Tech Solutions', tone: 'tech' }, marketing: { label: 'Marketing Solutions', tone: 'marketing' }, unsure: { label: 'Not sure yet', tone: 'neutral' } };
+var TABS = [{ id: 'cases', label: 'Case studies', cta: 'New case study' }, { id: 'articles', label: 'Articles', cta: 'New article' }, { id: 'team', label: 'Team', cta: 'Add team member' }];
+var ITEMS = {
+  cases: [
+    { title: '[Client] · Community app', team: 'tech', status: 'draft', updated: 'Today', featured: true },
+    { title: '[Client] · Brand film', team: 'creative', status: 'draft', updated: 'Yesterday', featured: false },
+    { title: '[Client] · Launch campaign', team: 'marketing', status: 'draft', updated: '26 Nov', featured: false },
+    { title: '[Client] · Operations platform', team: 'tech', status: 'draft', updated: '24 Nov', featured: false }
+  ],
+  articles: [
+    { title: 'One brief, three teams: why we put creative, tech and marketing in one room', team: 'unsure', status: 'draft', updated: 'Today', featured: true },
+    { title: 'What AI changes in video production, and what it does not', team: 'creative', status: 'draft', updated: '27 Nov', featured: false },
+    { title: 'White-label or custom build? How developers should decide', team: 'tech', status: 'draft', updated: '25 Nov', featured: false },
+    { title: 'Setting performance budgets that hold up in GCC markets', team: 'marketing', status: 'draft', updated: '21 Nov', featured: false }
+  ],
+  team: [
+    { title: 'Ramy Khater · Founder', team: 'unsure', status: 'published', updated: '30 Nov', featured: true },
+    { title: '[Name] · AI Creative & Production lead', team: 'creative', status: 'draft', updated: '—', featured: false },
+    { title: '[Name] · Tech Solutions lead', team: 'tech', status: 'draft', updated: '—', featured: false },
+    { title: '[Name] · Marketing Solutions lead', team: 'marketing', status: 'draft', updated: '—', featured: false }
+  ]
+};
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tab: 'cases' }; }
+  renderVals() {
+    var self = this, s = this.state || {};
+    return {
+      yes: true, iconS: 20, logoH: 22,
+      
+      tabs: TABS.map(function (t) { var on = t.id === s.tab; return { label: t.label, selected: on ? 'true' : 'false', style: 'min-height: 44px; padding: 0 16px; border: 0; background: transparent; font-family: var(--font-sans); font-size: 15px; font-weight: 600; cursor: pointer; ' + (on ? 'color: var(--text-primary); box-shadow: inset 0 -2px 0 var(--forest-700);' : 'color: var(--text-muted);'), pick: function () { self.setState({ tab: t.id }); } }; }),
+      ctaLabel: TABS.filter(function (t) { return t.id === s.tab; })[0].cta,
+      items: ITEMS[s.tab].map(function (i) { var t = TEAM[i.team]; return { title: i.title, featured: i.featured, tone: t.tone, teamLabel: i.team === 'unsure' ? 'Gecko Solutions' : t.label, statusLabel: STATUS[i.status].label, pillStyle: PILL + STATUS[i.status].style, updated: i.updated }; }),
+    };
+  }
+}
+</script>
+</body>
+</html>

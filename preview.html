@@ -1,0 +1,12 @@
+<!-- @dsCard group="Forms" height=280 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>TextField — preview</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></head>
+<body>
+<div id="root" class="gx-stack" style=""></div>
+<script>
+  var G = window.GeckoUI, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment,null,h(G.TextField,{label:"Work email",type:"email",placeholder:"name@company.com",hint:"We reply from a real person, not a bot."}),h(G.TextField,{label:"Company",defaultValue:"Gecko",error:"Enter your company name in full."})));
+</script>
+</body>
+</html>

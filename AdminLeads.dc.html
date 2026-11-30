@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gecko Admin — Leads</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="gecko-tokens.css">
+<link rel="stylesheet" href="ds/geckoui/components/bundle.css">
+<script src="ds/geckoui/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#22714A}a:hover{color:#07543F}
+</style>
+</helmet>
+<div data-theme="light" style="width: 100%; min-height: 900px; display: flex; flex-wrap: wrap; background: var(--bg-raised); color: var(--text-primary); font-family: var(--font-sans);">
+<aside style="flex: 1 1 232px; max-width: 260px; box-sizing: border-box; background: var(--bg-brand-deep); padding: 24px 16px; display: flex; flex-direction: column; gap: 28px;">
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 0 6px;">
+<x-import component-from-global-scope="GeckoUI.Logo" variant="full" tone="dark" height="{{logoH}}"></x-import>
+<span style="font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-on-brand-accent);">Admin</span>
+</div>
+<nav aria-label="Admin" style="display: flex; flex-direction: column; gap: 4px;"><a href="AdminLeads.dc.html" aria-current="page" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 14px; border-radius: 10px; text-decoration: none; font-size: 15px; font-weight: 500; background: var(--forest-700); color: var(--white);"><x-import component-from-global-scope="GeckoUI.Icon" name="mail" size="{{iconS}}"></x-import>Leads</a><a href="AdminContent.dc.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 14px; border-radius: 10px; text-decoration: none; font-size: 15px; font-weight: 500; color: var(--text-on-brand-muted);"><x-import component-from-global-scope="GeckoUI.Icon" name="layers" size="{{iconS}}"></x-import>Content</a><a href="AdminSettings.dc.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 14px; border-radius: 10px; text-decoration: none; font-size: 15px; font-weight: 500; color: var(--text-on-brand-muted);"><x-import component-from-global-scope="GeckoUI.Icon" name="menu" size="{{iconS}}"></x-import>Settings</a></nav>
+<div style="margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 12px 6px 0; border-top: 1px solid rgba(207,230,217,0.16);">
+<span style="width: 36px; height: 36px; border-radius: 9999px; background: var(--mint-500); color: var(--ink-950); display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700;">RK</span>
+<div style="display: flex; flex-direction: column;"><span style="font-size: 14px; font-weight: 600; color: var(--text-on-brand);">Ramy Khater</span><span style="font-size: 12px; color: var(--text-on-brand-muted);">Admin</span></div>
+</div>
+</aside>
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 28px 32px 40px; display: flex; flex-direction: column; gap: 24px;">
+<header style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between;">
+<h1 style="margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 32px; line-height: 38px; letter-spacing: -0.015em;">Leads</h1>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;"><x-import component-from-global-scope="GeckoUI.Button" variant="secondary" size="sm">Export CSV</x-import></div>
+</header>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
+<sc-for list="{{kpis}}" as="k" hint-placeholder-count="4">
+<div style="background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px;"><span style="font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted);">{{k.label}}</span><span style="font-family: var(--font-display); font-weight: 700; font-size: 34px; line-height: 38px;">{{k.value}}</span><span style="font-size: 13px; color: var(--text-muted);">{{k.note}}</span></div>
+</sc-for>
+</div>
+<div role="group" aria-label="Filter leads by status" style="display: flex; flex-wrap: wrap; gap: 8px;">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="5"><button type="button" onClick="{{f.pick}}" aria-pressed="{{f.pressed}}" style="{{f.style}}">{{f.label}}<span style="font-family: var(--font-mono); font-size: 12px; opacity: 0.8;">{{f.count}}</span></button></sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start;">
+<div style="flex: 3 1 480px; min-width: 0; background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: 16px; overflow: hidden;">
+<div style="display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1.4fr) minmax(0, 1fr) 96px; gap: 12px; padding: 12px 20px; border-bottom: 1px solid var(--border-default); font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted);"><span>Lead</span><span>Team</span><span>Received</span><span>Status</span></div>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+<button type="button" onClick="{{r.pick}}" aria-pressed="{{r.selected}}" style="{{r.rowStyle}}">
+<span style="display: flex; flex-direction: column; gap: 2px; min-width: 0;"><span style="font-size: 15px; font-weight: 600; color: var(--text-primary);">{{r.name}}</span><span style="font-size: 13px; color: var(--text-muted);">{{r.company}}</span></span>
+<span><x-import component-from-global-scope="GeckoUI.Tag" tone="{{r.tone}}">{{r.teamShort}}</x-import></span>
+<span style="font-size: 14px; color: var(--text-secondary);">{{r.date}}</span>
+<span><span style="{{r.pillStyle}}">{{r.statusLabel}}</span></span>
+</button>
+</sc-for>
+</div>
+<div style="flex: 2 1 360px; min-width: 0; background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 20px;">
+<div style="display: flex; flex-direction: column; gap: 6px;">
+<span style="font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted);">Brief · {{sel.date}}</span>
+<h2 style="margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 26px; line-height: 32px;">{{sel.name}}</h2>
+<span style="font-size: 15px; color: var(--text-secondary);">{{sel.company}}</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;"><x-import component-from-global-scope="GeckoUI.Tag" tone="{{sel.tone}}">{{sel.teamLabel}}</x-import><a href="#" style="font-size: 14px; font-weight: 500;">{{sel.email}}</a><span style="font-size: 14px; color: var(--text-muted);">{{sel.phoneShown}}</span></div>
+<p style="margin: 0; padding: 16px; border-radius: 10px; background: var(--bg-raised); font-size: 15px; line-height: 24px; color: var(--text-primary);">{{sel.brief}}</p>
+<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px;">
+<legend style="padding: 0; margin-bottom: 10px; font-size: 14px; font-weight: 600;">Status</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 8px;"><sc-for list="{{statusBtns}}" as="b" hint-placeholder-count="4"><button type="button" onClick="{{b.pick}}" aria-pressed="{{b.pressed}}" style="{{b.style}}">{{b.label}}</button></sc-for></div>
+</fieldset>
+<x-import component-from-global-scope="GeckoUI.TextField" label="Internal note" multiline="{{yes}}" optional="{{yes}}" placeholder="Visible to the team only"></x-import>
+<div style="display: flex; flex-wrap: wrap; gap: 10px;"><x-import component-from-global-scope="GeckoUI.Button" variant="primary" icon="mail">Reply by email</x-import><x-import component-from-global-scope="GeckoUI.Button" variant="secondary">Assign to team</x-import></div>
+</div>
+</div>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+var BASE = 'display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 9999px; font-family: var(--font-sans); font-size: 14px; font-weight: 500; cursor: pointer; ';
+function chip(on) { return BASE + (on ? 'background: var(--forest-700); color: var(--white); border: 1px solid var(--forest-700);' : 'background: var(--bg-surface); color: var(--text-secondary); border: 1px solid var(--border-default);'); }
+var STATUS = { new: { label: 'New', style: 'background: #E9F3EE; color: #22714A;' }, contacted: { label: 'Contacted', style: 'background: #E6F1FB; color: #1D6AA5;' }, won: { label: 'Won', style: 'background: #07543F; color: #FFFFFF;' }, lost: { label: 'Lost', style: 'background: #E9EEEA; color: #3E4B45;' }, draft: { label: 'Draft', style: 'background: #FDF3E1; color: #8A5A00;' }, published: { label: 'Published', style: 'background: #E9F3EE; color: #22714A;' } };
+var PILL = 'display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 9999px; font-size: 12px; font-weight: 600; ';
+var TEAM = { creative: { label: 'AI Creative & Production', tone: 'creative' }, tech: { label: 'Tech Solutions', tone: 'tech' }, marketing: { label: 'Marketing Solutions', tone: 'marketing' }, unsure: { label: 'Not sure yet', tone: 'neutral' } };
+var LEADS = [
+  { id: 1, name: 'Layla Haddad', company: 'Northwind Realty', email: 'layla@example.com', phone: '+971 50 000 0000', team: 'tech', status: 'new', date: 'Today, 10:12', brief: 'We need a white-label resident app for two new communities: service requests, gate access and announcements. Launch target is Q2.' },
+  { id: 2, name: 'Omar Fathy', company: 'Sandline Clinics', email: 'omar@example.com', phone: '', team: 'marketing', status: 'new', date: 'Today, 09:40', brief: 'Looking for a performance marketing partner for three clinics in Dubai. Current paid social is not converting.' },
+  { id: 3, name: 'Sara Al Mansoori', company: 'Palmline Hospitality', email: 'sara@example.com', phone: '+971 55 000 0000', team: 'creative', status: 'contacted', date: 'Yesterday', brief: 'Brand film and social cut-downs for a hotel reopening, in Arabic and English.' },
+  { id: 4, name: 'Karim Nabil', company: 'Fieldstone FM', email: 'karim@example.com', phone: '', team: 'tech', status: 'contacted', date: '27 Nov', brief: 'Replacing our facility management software. Need work orders, technician app and reporting.' },
+  { id: 5, name: 'Nour El Din', company: 'Early-stage startup', email: 'nour@example.com', phone: '', team: 'unsure', status: 'new', date: '26 Nov', brief: 'Pre-seed fintech launching in the UAE. Interested in the equity partnership model for go-to-market.' },
+  { id: 6, name: 'Hana Youssef', company: 'Cedar Retail Group', email: 'hana@example.com', phone: '', team: 'marketing', status: 'won', date: '22 Nov', brief: 'Go-to-market plan and launch campaign for a new store format.' },
+  { id: 7, name: 'Tarek Salem', company: 'Blueharbor Logistics', email: 'tarek@example.com', phone: '', team: 'creative', status: 'lost', date: '18 Nov', brief: 'Explainer video series for our customer onboarding.' }
+];
+var FILTERS = [{ id: 'all', label: 'All' }, { id: 'new', label: 'New' }, { id: 'contacted', label: 'Contacted' }, { id: 'won', label: 'Won' }, { id: 'lost', label: 'Lost' }];
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { leads: LEADS, filter: 'all', selected: 1 }; }
+  renderVals() {
+    var self = this, s = this.state || {};
+    return {
+      yes: true, iconS: 20, logoH: 22,
+      
+      filters: FILTERS.map(function (f) { var on = f.id === s.filter; var n = f.id === 'all' ? s.leads.length : s.leads.filter(function (l) { return l.status === f.id; }).length; return { label: f.label, count: n, pressed: on ? 'true' : 'false', style: chip(on), pick: function () { self.setState({ filter: f.id }); } }; }),
+      kpis: [
+        { label: 'New briefs', value: s.leads.filter(function (l) { return l.status === 'new'; }).length, note: 'Waiting for a first reply' },
+        { label: 'In conversation', value: s.leads.filter(function (l) { return l.status === 'contacted'; }).length, note: 'Contacted, not closed' },
+        { label: 'Won', value: s.leads.filter(function (l) { return l.status === 'won'; }).length, note: 'Sample data' },
+        { label: 'Newsletter', value: '—', note: 'Connect your email tool' }
+      ],
+      rows: s.leads.filter(function (l) { return s.filter === 'all' || l.status === s.filter; }).map(function (l) {
+        var on = l.id === s.selected, t = TEAM[l.team];
+        return { name: l.name, company: l.company, date: l.date, tone: t.tone, teamShort: t.label, statusLabel: STATUS[l.status].label, pillStyle: PILL + STATUS[l.status].style, selected: on ? 'true' : 'false',
+          rowStyle: 'display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1.4fr) minmax(0, 1fr) 96px; gap: 12px; align-items: center; width: 100%; text-align: start; padding: 14px 20px; border: 0; border-bottom: 1px solid var(--border-subtle); font-family: var(--font-sans); cursor: pointer; ' + (on ? 'background: #E9F3EE; box-shadow: inset 3px 0 0 var(--forest-700);' : 'background: transparent;'),
+          pick: function () { self.setState({ selected: l.id }); } };
+      }),
+      sel: (function () { var l = s.leads.filter(function (x) { return x.id === s.selected; })[0] || s.leads[0], t = TEAM[l.team]; return { name: l.name, company: l.company, email: l.email, phoneShown: l.phone || 'No phone given', date: l.date, brief: l.brief, tone: t.tone, teamLabel: t.label }; })(),
+      statusBtns: ['new', 'contacted', 'won', 'lost'].map(function (k) { var cur = (s.leads.filter(function (x) { return x.id === s.selected; })[0] || {}).status; var on = cur === k; return { label: STATUS[k].label, pressed: on ? 'true' : 'false', style: chip(on), pick: function () { self.setState({ leads: s.leads.map(function (x) { return x.id === s.selected ? Object.assign({}, x, { status: k }) : x; }) }); } }; }),
+    };
+  }
+}
+</script>
+</body>
+</html>
