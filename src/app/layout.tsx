@@ -5,7 +5,7 @@ import { NavBar } from '@/components/interactive';
 import { Footer } from '@/components/ui';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.example.com'), // [Replace with the live domain]
+  metadataBase: new URL('https://gecko-website-lilac.vercel.app'), // Vercel production URL until a custom domain is attached
   title: { default: 'Gecko Solutions · Create. Build. Grow.', template: '%s · Gecko Solutions' },
   description: 'Creative, technology and marketing under one roof, for brands across the UAE and the wider GCC.',
   icons: { icon: '/favicon.svg' },

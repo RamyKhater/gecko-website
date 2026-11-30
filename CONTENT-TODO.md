@@ -3,7 +3,7 @@
 Every item below shows on the site as a bracketed placeholder. Nothing here should be invented.
 
 ## Business details
-- [ ] Live domain: replace `https://www.example.com` in `src/app/layout.tsx`, `src/app/sitemap.ts`, `src/app/robots.ts`
+- [ ] Live domain: currently `https://gecko-website-lilac.vercel.app` (Vercel); swap for the custom domain once attached in `src/app/layout.tsx`, `src/app/sitemap.ts`, `src/app/robots.ts`
 - [ ] Contact email `[hello@your-domain]` (Contact page)
 - [ ] Phone number, if you want one shown
 - [ ] UAE city and Egypt city `[City]` (About page)
