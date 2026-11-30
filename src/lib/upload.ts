@@ -10,7 +10,8 @@ export async function saveImage(file: File, folder: string): Promise<{ url: stri
   if (!ext) return { error: 'Use a JPG, PNG, WebP or AVIF image.' };
   if (file.size > MAX_UPLOAD_BYTES) return { error: 'Images must be 4 MB or smaller.' };
   const name = `${folder}/${Date.now()}-${randomBytes(6).toString('hex')}.${ext}`;
-  if (process.env.BLOB_READ_WRITE_TOKEN) {
+  // Vercel Blob connects either with a read-write token or keylessly (BLOB_STORE_ID + the deployment's OIDC token).
+  if (process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID) {
     const { put } = await import('@vercel/blob');
     const blob = await put(name, file, { access: 'public', contentType: file.type });
     return { url: blob.url };
