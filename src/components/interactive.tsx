@@ -3,8 +3,9 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Button, Icon, Logo, Tag, TextField, Placeholder, type Vertical } from './ui';
+import { Button, Icon, Logo, Tag, TextField, Cover, type Vertical } from './ui';
 import { LOGO } from './logo-data';
+import { submitBrief, subscribeNewsletter } from '@/app/actions/public';
 
 /* ---------- NavBar with mobile menu ---------- */
 const LINKS = [
@@ -71,35 +72,38 @@ const TEAM_FILTERS: FilterOption[] = [
   { id: 'tech', label: 'Tech Solutions', dot: 'var(--vertical-tech)' },
   { id: 'marketing', label: 'Marketing Solutions', dot: 'var(--vertical-marketing)' },
 ];
-export type WorkItem = { slug: string; vertical: Vertical; team: string; kind: string };
-export function WorkBrowser({ items }: { items: WorkItem[] }) {
+export type WorkItem = { slug: string; vertical: Vertical; team: string; kind: string; title: string; summary: string; cover: string };
+export type FeaturedWork = WorkItem & { results: { fig: string; label: string }[] };
+export function WorkBrowser({ items, featured }: { items: WorkItem[]; featured: FeaturedWork | null }) {
   const [team, setTeam] = useState('all');
   const shown = items.filter((p) => team === 'all' || p.vertical === team);
   return (
     <div className="stack" style={{ gap: 'var(--space-10)' }}>
       <Chips options={TEAM_FILTERS} value={team} onChange={setTeam} label="Filter by team" />
-      {team === 'all' && (
-        <Link href="/work/featured-project/" className="featured">
-          <Placeholder label="[Featured project visual]" className="featured__media" />
+      {team === 'all' && featured && (
+        <Link href={`/work/${featured.slug}/`} className="featured">
+          <Cover src={featured.cover} label="[Featured project visual]" className="featured__media" />
           <div className="featured__body">
-            <span className="mono-label mono-label--accent">Featured · Tech Solutions</span>
-            <h2 className="featured__title">[Client] · [Project name]</h2>
-            <p className="small">[Two lines on the challenge and what we built]</p>
-            <div className="featured__results">
-              {['[Result one]', '[Result two]', '[Result three]'].map((r) => (
-                <div key={r} style={{ display: 'flex', flexDirection: 'column', gap: 4 }}><span className="featured__fig">[00%]</span><span className="mono-label" style={{ letterSpacing: 0, textTransform: 'none', fontFamily: 'var(--font-sans)', fontSize: 13 }}>{r}</span></div>
-              ))}
-            </div>
+            <span className="mono-label mono-label--accent">Featured · {featured.team}</span>
+            <h2 className="featured__title">{featured.title}</h2>
+            <p className="small">{featured.summary}</p>
+            {featured.results.length > 0 && (
+              <div className="featured__results">
+                {featured.results.map((r, i) => (
+                  <div key={i} style={{ display: 'flex', flexDirection: 'column', gap: 4 }}><span className="featured__fig">{r.fig}</span><span className="mono-label" style={{ letterSpacing: 0, textTransform: 'none', fontFamily: 'var(--font-sans)', fontSize: 13 }}>{r.label}</span></div>
+                ))}
+              </div>
+            )}
           </div>
         </Link>
       )}
       <div className="grid-2" aria-live="polite">
         {shown.map((p) => (
           <Link key={p.slug} href={`/work/${p.slug}/`} className="work-card">
-            <Placeholder label="[Project visual]" />
-            <div className="tags"><Tag tone={p.vertical}>{p.team}</Tag><Tag>{p.kind}</Tag></div>
-            <h3 className="h3">[Client] · [Project name]</h3>
-            <p className="small">[One line on what we did and the result]</p>
+            <Cover src={p.cover} label="[Project visual]" />
+            <div className="tags"><Tag tone={p.vertical}>{p.team}</Tag>{p.kind && <Tag>{p.kind}</Tag>}</div>
+            <h3 className="h3">{p.title}</h3>
+            <p className="small">{p.summary}</p>
           </Link>
         ))}
       </div>
@@ -113,19 +117,19 @@ const TOPIC_FILTERS: FilterOption[] = [
   { id: 'tech', label: 'Technology', dot: 'var(--vertical-tech)' },
   { id: 'marketing', label: 'Marketing', dot: 'var(--vertical-marketing)' },
 ];
-export type Article = { slug: string; vertical: Vertical; topic: string; title: string; read: string };
-export function InsightsBrowser({ articles, featured }: { articles: Article[]; featured: { slug: string; title: string } }) {
+export type Article = { slug: string; vertical: Vertical | 'unsure'; topic: string; title: string; read: string; date: string };
+export function InsightsBrowser({ articles, featured }: { articles: Article[]; featured: Article | null }) {
   const [topic, setTopic] = useState('all');
   const shown = articles.filter((a) => topic === 'all' || a.vertical === topic);
   return (
     <div className="stack" style={{ gap: 'var(--space-10)' }}>
       <Chips options={TOPIC_FILTERS} value={topic} onChange={setTopic} label="Filter by topic" />
-      {topic === 'all' && (
+      {topic === 'all' && featured && (
         <Link href={`/insights/${featured.slug}/`} className="featured featured--brand">
           <div className="featured__body" style={{ flex: '1 1 460px' }}>
-            <span className="mono-label" style={{ color: 'var(--text-on-brand-accent)' }}>Featured · Gecko Solutions</span>
+            <span className="mono-label" style={{ color: 'var(--text-on-brand-accent)' }}>Featured · {featured.topic}</span>
             <h2 className="featured__title">{featured.title}</h2>
-            <span style={{ fontSize: 14, color: 'var(--text-on-brand-muted)' }}>[Date] · [6] min read</span>
+            <span style={{ fontSize: 14, color: 'var(--text-on-brand-muted)' }}>{featured.date || '[Date]'} · {featured.read || '[6]'} min read</span>
           </div>
           <div className="featured__art"><div className="dots" aria-hidden="true" /><Logo variant="mark" height={260} label="" /></div>
         </Link>
@@ -133,9 +137,9 @@ export function InsightsBrowser({ articles, featured }: { articles: Article[]; f
       <div className="grid-3" aria-live="polite">
         {shown.map((a) => (
           <Link key={a.slug} href={`/insights/${a.slug}/`} className="article-card">
-            <div><Tag tone={a.vertical}>{a.topic}</Tag></div>
+            <div><Tag tone={a.vertical === 'unsure' ? 'neutral' : a.vertical}>{a.topic}</Tag></div>
             <h3 className="h3" style={{ fontSize: 22, lineHeight: '28px' }}>{a.title}</h3>
-            <span className="article-card__meta">[Date] · {a.read} min read</span>
+            <span className="article-card__meta">{a.date || '[Date]'} · {a.read || '[5]'} min read</span>
           </Link>
         ))}
       </div>
@@ -144,8 +148,7 @@ export function InsightsBrowser({ articles, featured }: { articles: Article[]; f
 }
 
 /* ---------- Forms ---------- */
-// Delivery is stubbed until an email or CRM provider is chosen (see CONTENT-TODO.md).
-async function deliver(_kind: 'brief' | 'newsletter', _data: Record<string, string>) { return true; }
+// Briefs are saved as leads in Gecko Admin, then emailed to the team's address from Settings.
 
 const TEAMS = [
   { id: 'creative', label: 'AI Creative & Production', dot: 'var(--vertical-creative)' },
@@ -157,8 +160,11 @@ export function ContactForm() {
   const [team, setTeam] = useState('tech');
   const [sent, setSent] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [failure, setFailure] = useState<string>();
+  const [busy, setBusy] = useState(false);
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (busy) return;
     const data = Object.fromEntries(new FormData(e.currentTarget).entries()) as Record<string, string>;
     const next: Record<string, string> = {};
     if (!data.name?.trim()) next.name = 'Enter your name.';
@@ -167,7 +173,14 @@ export function ContactForm() {
     if ((data.brief ?? '').trim().length < 10) next.brief = 'Tell us a little more about the project.';
     setErrors(next);
     if (Object.keys(next).length) return;
-    if (await deliver('brief', { ...data, team })) setSent(true);
+    setBusy(true); setFailure(undefined);
+    try {
+      const r = await submitBrief({ ...data, team });
+      if (r.ok) setSent(true);
+      else { if (r.errors) setErrors(r.errors); if (r.message) setFailure(r.message); }
+    } catch {
+      setFailure('Something went wrong sending your brief. Please try again, or email us directly.');
+    } finally { setBusy(false); }
   }
   const picked = TEAMS.find((t) => t.id === team)!;
   if (sent) {
@@ -196,6 +209,10 @@ export function ContactForm() {
           ))}
         </div>
       </fieldset>
+      <div aria-hidden="true" style={{ position: 'absolute', insetInlineStart: '-10000px', width: 1, height: 1, overflow: 'hidden' }}>
+        <label htmlFor="website">Website</label><input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+      </div>
+      {failure && <p role="alert" style={{ margin: 0, fontSize: 14, fontWeight: 500, color: 'var(--status-danger)' }}>{failure}</p>}
       <div className="form-grid">
         <TextField id="name" name="name" label="Your name" placeholder="Full name" autoComplete="name" error={errors.name} />
         <TextField id="email" name="email" label="Work email" type="email" placeholder="name@company.com" autoComplete="email" error={errors.email} />
@@ -205,7 +222,7 @@ export function ContactForm() {
       <TextField id="brief" name="brief" label="Tell us about the project" multiline placeholder="What are you building, for whom, and by when?" hint="A few lines is enough. Links to decks or briefs are welcome." error={errors.brief} />
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, alignItems: 'center', justifyContent: 'space-between' }}>
         <span style={{ fontSize: 13, color: 'var(--text-muted)' }}>We only use your details to reply to this brief.</span>
-        <Button size="lg" type="submit" icon="arrowRight">Send brief</Button>
+        <Button size="lg" type="submit" icon="arrowRight" disabled={busy}>{busy ? 'Sending…' : 'Send brief'}</Button>
       </div>
     </form>
   );
@@ -219,7 +236,10 @@ export function NewsletterForm() {
     const email = String(new FormData(e.currentTarget).get('nl-email') ?? '');
     if (!/^\S+@\S+\.\S+$/.test(email)) { setError('Enter a work email like name@company.com.'); return; }
     setError(undefined);
-    if (await deliver('newsletter', { email })) setDone(true);
+    try {
+      const r = await subscribeNewsletter(email);
+      if (r.ok) setDone(true); else setError(r.errors?.email || 'Please try again.');
+    } catch { setError('Something went wrong. Please try again.'); }
   }
   if (done) return <p role="status" style={{ margin: 0, fontSize: 16, fontWeight: 500, color: 'var(--status-success)' }}>Subscribed. The next issue is on its way.</p>;
   return (

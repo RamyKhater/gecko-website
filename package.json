@@ -5,20 +5,29 @@
   "scripts": {
     "tokens": "node scripts/build-tokens.mjs",
     "predev": "npm run tokens",
-    "prebuild": "npm run tokens",
     "dev": "next dev",
-    "build": "next build",
-    "start": "npx serve out"
+    "build": "npm run tokens && tsx scripts/db-setup.ts && next build",
+    "start": "next start",
+    "db:generate": "drizzle-kit generate",
+    "db:setup": "tsx scripts/db-setup.ts",
+    "db:reset": "rm -rf .pglite && echo 'Local database removed; it is recreated on next start.'"
   },
   "dependencies": {
+    "@electric-sql/pglite": "^0.5.17",
+    "@neondatabase/serverless": "^1.2.2",
+    "@vercel/blob": "^2.9.0",
+    "drizzle-orm": "^0.45.4",
     "next": "15.5.29",
     "react": "19.2.0",
-    "react-dom": "19.2.0"
+    "react-dom": "19.2.0",
+    "server-only": "^0.0.1"
   },
   "devDependencies": {
     "@types/node": "22.10.2",
     "@types/react": "19.2.2",
     "@types/react-dom": "19.2.2",
+    "drizzle-kit": "^0.31.11",
+    "tsx": "^4.23.15",
     "typescript": "5.6.3"
   }
 }

@@ -1,13 +1,16 @@
 # Content to supply before launch
 
 Every item below shows on the site as a bracketed placeholder. Nothing here should be invented.
+Most of it is now filled in from **Gecko Admin** (`/admin`): Settings for business details, Content for work, team and articles.
 
 ## Business details
-- [ ] Live domain: currently `https://gecko-website-lilac.vercel.app` (Vercel); swap for the custom domain once attached in `src/app/layout.tsx`, `src/app/sitemap.ts`, `src/app/robots.ts`
-- [ ] Contact email `[hello@your-domain]` (Contact page)
-- [ ] Phone number, if you want one shown
-- [ ] UAE city and Egypt city `[City]` (About page)
-- [ ] Email or CRM provider for the contact and newsletter forms
+- [ ] Live domain: currently `https://gecko-website-lilac.vercel.app` (Vercel); once a custom domain is attached, set `SITE_URL` in Vercel
+- [ ] Contact email `[hello@your-domain]` (Admin → Settings)
+- [ ] Phone number, if you want one shown (Admin → Settings)
+- [ ] UAE city and Egypt city `[City]` (Admin → Settings)
+- [ ] Team inboxes for briefs (Admin → Settings)
+- [x] Email provider for the forms: Resend (needs an API key and a verified sending domain)
+- [ ] Email-marketing tool for newsletter sign-ups (they are stored in the admin until then)
 
 ## Work
 - [ ] Case studies: client, project name, one-line summary, cover image, challenge, what we did (Home, capability pages, Work, `/work/*`)
@@ -26,4 +29,4 @@ Every item below shows on the site as a bracketed placeholder. Nothing here shou
 
 ## Later
 - [ ] Arabic copy for every page
-- [ ] Admin panel decisions: hosting, database, sign-in method
+- [x] Admin panel decisions: Vercel, Neon + Vercel Blob, magic-link sign-in

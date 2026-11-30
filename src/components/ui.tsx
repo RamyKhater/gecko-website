@@ -70,7 +70,7 @@ export function Button({ variant = 'primary', size = 'md', icon, href, onBrand, 
   const cls = cx('gx-btn', `gx-btn--${variant}`, `gx-btn--${size}`, onBrand && 'gx-btn--on-brand', className);
   const inner = <><span>{children}</span>{icon && <Icon name={icon} size={size === 'lg' ? 20 : 18} />}</>;
   if (href) {
-    const external = /^https?:/.test(href);
+    const external = /^(https?:|mailto:|tel:)/.test(href);
     return external ? <a href={href} className={cls}>{inner}</a> : <Link href={href} className={cls}>{inner}</Link>;
   }
   return <button type={type} className={cls} onClick={onClick} disabled={disabled}>{inner}</button>;
@@ -218,10 +218,13 @@ export function TextField({ id, name, label, type = 'text', placeholder, hint, e
 }
 
 /* ---------- Footer ---------- */
-export function Footer() {
+const toUrl = (v: string) => (/^https?:\/\//.test(v) ? v : `https://${v}`);
+export function Footer({ linkedin, instagram }: { linkedin?: string; instagram?: string } = {}) {
+  const social = [['LinkedIn', linkedin], ['Instagram', instagram]].filter((x): x is [string, string] => !!x[1]?.trim());
   const cols = [
     { title: 'Capabilities', links: [['AI Creative & Production', '/capabilities/ai-creative-production/'], ['Tech Solutions', '/capabilities/tech-solutions/'], ['Marketing Solutions', '/capabilities/marketing-solutions/']] },
     { title: 'Company', links: [['About', '/about/'], ['Work', '/work/'], ['Insights', '/insights/'], ['Contact', '/contact/']] },
+    ...(social.length ? [{ title: 'Follow', links: social.map(([l, v]) => [l, toUrl(v)]) }] : []),
   ];
   return (
     <footer className="gx-footer">
@@ -231,7 +234,7 @@ export function Footer() {
           {cols.map((c) => (
             <div key={c.title} className="gx-footer__col">
               <h2 className="gx-footer__heading">{c.title}</h2>
-              <ul>{c.links.map(([l, h]) => <li key={h}><Link href={h}>{l}</Link></li>)}</ul>
+              <ul>{c.links.map(([l, h]) => <li key={h}>{/^https?:/.test(h) ? <a href={h} rel="noopener noreferrer" target="_blank">{l}</a> : <Link href={h}>{l}</Link>}</li>)}</ul>
             </div>
           ))}
         </div>
@@ -244,4 +247,10 @@ export function Footer() {
 /* ---------- Placeholder visual ---------- */
 export function Placeholder({ label, ratio = '4x3', className }: { label: string; ratio?: '4x3' | '16x10' | '4x5' | '1x1'; className?: string }) {
   return <div className={cx('ph', `ph--${ratio}`, className)} role="img" aria-label={`Placeholder: ${label}`}>{label}</div>;
+}
+
+/* ---------- Cover: an uploaded image, or the placeholder until one exists ---------- */
+export function Cover({ src, alt = '', label, ratio = '4x3', className }: { src?: string; alt?: string; label: string; ratio?: '4x3' | '16x10' | '4x5' | '1x1'; className?: string }) {
+  // eslint-disable-next-line @next/next/no-img-element
+  return src ? <img src={src} alt={alt} className={cx('cover', `ph--${ratio}`, className)} loading="lazy" /> : <Placeholder label={label} ratio={ratio} className={className} />;
 }

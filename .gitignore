@@ -4,3 +4,7 @@ out/
 next-env.d.ts
 *.tsbuildinfo
 src/styles/tokens.css
+.pglite/
+public/uploads/
+.env*.local
+.vercel
