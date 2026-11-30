@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Contact — Gecko Solutions</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="gecko-tokens.css">
+<link rel="stylesheet" href="ds/geckoui/components/bundle.css">
+<script src="ds/geckoui/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#7CC79C}a:hover{color:#A3DABB}
+</style>
+</helmet>
+<div data-theme="dark" style="width: 100%; background: var(--bg-canvas); color: var(--text-primary); font-family: var(--font-sans);">
+
+<x-import component-from-global-scope="GeckoUI.NavBar" links="{{navLinks}}" cta="{{navCta}}"></x-import>
+
+<section style="position: relative; overflow: hidden; padding: 96px 24px 112px;">
+<div aria-hidden="true" style="position: absolute; inset: 0 0 auto 0; height: 420px; background: var(--bg-brand-deep); background-image: radial-gradient(rgba(163,218,187,0.16) 1px, transparent 1.2px); background-size: 24px 24px;"></div>
+<div style="position: relative; max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start;">
+<div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 24px; padding-top: 24px;">
+<x-import component-from-global-scope="GeckoUI.Eyebrow" on-brand="{{yes}}">Contact</x-import>
+<h1 style="margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 64px; line-height: 66px; letter-spacing: -0.03em; color: var(--text-on-brand);">Tell us what you are building.</h1>
+<p style="margin: 0; max-width: 460px; font-size: 19px; line-height: 30px; color: var(--text-on-brand-muted);">Share a few lines about the project and the team you need. A real person reads every brief and comes back to set up a first call.</p>
+<div style="display: flex; flex-direction: column; gap: 20px; margin-top: 140px;">
+<div style="display: flex; gap: 14px; align-items: flex-start;">
+<span style="width: 44px; height: 44px; border-radius: 16px; background: var(--bg-raised); color: var(--text-accent); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;"><x-import component-from-global-scope="GeckoUI.Icon" name="mail" size="{{iconSize}}"></x-import></span>
+<div style="display: flex; flex-direction: column; gap: 2px;"><span style="font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted);">Email</span><a href="#" style="font-size: 17px; font-weight: 500; color: var(--text-primary); text-decoration: none;">[hello@your-domain]</a></div>
+</div>
+<div style="display: flex; gap: 14px; align-items: flex-start;">
+<span style="width: 44px; height: 44px; border-radius: 16px; background: var(--bg-raised); color: var(--text-accent); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;"><x-import component-from-global-scope="GeckoUI.Icon" name="layers" size="{{iconSize}}"></x-import></span>
+<div style="display: flex; flex-direction: column; gap: 2px;"><span style="font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted);">Where we are</span><span style="font-size: 17px; font-weight: 500;">UAE · Egypt</span><span style="font-size: 14px; color: var(--text-secondary);">Working with clients across the GCC</span></div>
+</div>
+</div>
+</div>
+
+<form onSubmit="{{submit}}" style="flex: 1 1 520px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px; padding: 40px; background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: 28px; box-shadow: var(--shadow-lift);">
+<sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="display: flex; flex-direction: column; gap: 16px; align-items: flex-start; padding: 24px 0;">
+<span style="width: 56px; height: 56px; border-radius: 16px; background: var(--bg-brand); color: var(--text-on-brand-accent); display: inline-flex; align-items: center; justify-content: center;"><x-import component-from-global-scope="GeckoUI.Icon" name="check" size="{{bigIcon}}"></x-import></span>
+<h2 style="margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 34px; line-height: 40px;">Brief received</h2>
+<p style="margin: 0; font-size: 16px; line-height: 26px; color: var(--text-secondary);">Thank you. We have your brief for {{teamLabel}} and will be in touch to set up a first call.</p>
+<button type="button" onClick="{{reset}}" style="height: 44px; padding: 0 20px; border-radius: 10px; border: 1px solid var(--border-control); background: transparent; color: var(--text-primary); font-family: var(--font-sans); font-size: 15px; font-weight: 600; cursor: pointer;">Send another brief</button>
+</div>
+</sc-if>
+<sc-if value="{{editing}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 8px;">
+<h2 style="margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 30px; line-height: 36px;">Start a project</h2>
+<p style="margin: 0; font-size: 15px; color: var(--text-secondary);">Takes about two minutes.</p>
+</div>
+<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px;">
+<legend style="padding: 0; margin-bottom: 12px; font-size: 14px; font-weight: 600; color: var(--text-primary);">Which team do you need?</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 10px;">
+<sc-for list="{{teams}}" as="t" hint-placeholder-count="4">
+<button type="button" onClick="{{t.pick}}" aria-pressed="{{t.pressed}}" style="{{t.style}}"><span style="width: 8px; height: 8px; border-radius: 2px; background: {{t.dot}};"></span>{{t.label}}</button>
+</sc-for>
+</div>
+</fieldset>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px;">
+<x-import component-from-global-scope="GeckoUI.TextField" label="Your name" placeholder="Full name"></x-import>
+<x-import component-from-global-scope="GeckoUI.TextField" label="Work email" type="email" placeholder="name@company.com"></x-import>
+<x-import component-from-global-scope="GeckoUI.TextField" label="Company" placeholder="Company name"></x-import>
+<x-import component-from-global-scope="GeckoUI.TextField" label="Phone" type="tel" placeholder="+971 or +20" optional="{{yes}}"></x-import>
+</div>
+<x-import component-from-global-scope="GeckoUI.TextField" label="Tell us about the project" multiline="{{yes}}" placeholder="What are you building, for whom, and by when?" hint="A few lines is enough. Links to decks or briefs are welcome."></x-import>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between;">
+<span style="font-size: 13px; color: var(--text-muted);">We only use your details to reply to this brief.</span>
+<x-import component-from-global-scope="GeckoUI.Button" variant="primary" size="lg" type="submit" icon="arrowRight">Send brief</x-import>
+</div>
+</sc-if>
+</form>
+</div>
+</section>
+
+<x-import component-from-global-scope="GeckoUI.Footer" tagline="Creative, technology and marketing under one roof." columns="{{footerCols}}" legal="© 2026 Gecko Solutions" locations="UAE · Egypt"></x-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+var TEAMS = [
+  { id: 'creative', label: 'AI Creative & Production', dot: 'var(--vertical-creative)' },
+  { id: 'tech', label: 'Tech Solutions', dot: 'var(--vertical-tech)' },
+  { id: 'marketing', label: 'Marketing Solutions', dot: 'var(--vertical-marketing)' },
+  { id: 'unsure', label: 'Not sure yet', dot: 'var(--mint-500)' }
+];
+var BASE = 'display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 9999px; font-family: var(--font-sans); font-size: 14px; font-weight: 500; cursor: pointer; ';
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { team: 'tech', sent: false }; }
+  renderVals() {
+    var self = this, s = this.state;
+    var picked = TEAMS.filter(function (t) { return t.id === s.team; })[0];
+    return {
+      yes: true, iconSize: 22, bigIcon: 28,
+      navLinks: [{ label: 'Capabilities', href: 'CapTech.dc.html' }, { label: 'Work', href: 'Work.dc.html' }, { label: 'About', href: 'About.dc.html' }, { label: 'Insights', href: 'Insights.dc.html' }, { label: 'Contact', href: 'Contact.dc.html', active: true }],
+      navCta: { label: 'Start a project', href: 'Contact.dc.html' },
+      sent: s.sent, editing: !s.sent,
+      teamLabel: picked.id === 'unsure' ? 'your project' : picked.label,
+      teams: TEAMS.map(function (t) {
+        var on = t.id === s.team;
+        return { label: t.label, dot: t.dot, pressed: on ? 'true' : 'false',
+          style: BASE + (on ? 'background: var(--bg-raised); color: var(--text-primary); border: 1px solid var(--text-accent);' : 'background: transparent; color: var(--text-secondary); border: 1px solid var(--border-control);'),
+          pick: function () { self.setState({ team: t.id }); } };
+      }),
+      submit: function (e) { if (e && e.preventDefault) e.preventDefault(); self.setState({ sent: true }); },
+      reset: function () { self.setState({ sent: false }); },
+      footerCols: [
+        { title: 'Capabilities', links: [{ label: 'AI Creative & Production', href: 'CapCreative.dc.html' }, { label: 'Tech Solutions', href: 'CapTech.dc.html' }, { label: 'Marketing Solutions', href: 'CapMarketing.dc.html' }] },
+        { title: 'Company', links: [{ label: 'About', href: 'About.dc.html' }, { label: 'Work', href: 'Work.dc.html' }, { label: 'Insights', href: 'Insights.dc.html' }, { label: 'Contact', href: 'Contact.dc.html' }] }
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

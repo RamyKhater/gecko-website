@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gecko Solutions — Home</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="gecko-tokens.css">
+<link rel="stylesheet" href="ds/geckoui/components/bundle.css">
+<script src="ds/geckoui/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#7CC79C}a:hover{color:#A3DABB}
+</style>
+</helmet>
+<div data-theme="dark" style="width: 100%; background: var(--bg-canvas); color: var(--text-primary); font-family: var(--font-sans);">
+
+<x-import component-from-global-scope="GeckoUI.NavBar" links="{{navLinks}}" cta="{{navCta}}"></x-import>
+
+<x-import component-from-global-scope="GeckoUI.Hero" eyebrow="Gecko Solutions · UAE &amp; GCC" title="Create. Build. Grow." lede="Creative, technology and marketing under one roof, for brands across the UAE and the wider GCC." primary="{{heroPrimary}}" secondary="{{heroSecondary}}"></x-import>
+
+<div style="border-bottom: 1px solid var(--border-subtle); padding: 0 24px;">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 16px 48px; justify-content: space-between; padding: 22px 0; font-family: var(--font-mono); font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted);">
+<span>Based in the UAE &amp; Egypt</span>
+<span>Clients across the GCC</span>
+<span>Three teams · One brief</span>
+<span>Since 2023</span>
+</div>
+</div>
+
+<section style="padding: 96px 24px;">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px;">
+<x-import component-from-global-scope="GeckoUI.SectionHeader" eyebrow="01 / Capabilities" title="Three teams, one partner" lede="Creative, technology and marketing working from the same brief, so ideas get built and built things get found."></x-import>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;">
+<x-import component-from-global-scope="GeckoUI.CapabilityCard" vertical="creative" title="Ideas, made faster" description="Campaign ideas, content and video production, using AI to move faster without lowering the bar on craft." points="{{creativePoints}}" href="CapCreative.dc.html" link-label="Explore AI Creative"></x-import>
+<x-import component-from-global-scope="GeckoUI.CapabilityCard" vertical="tech" title="Software that ships" description="Custom software and white-label platforms for real estate developers, facility operators and growing businesses." points="{{techPoints}}" href="CapTech.dc.html" link-label="Explore Tech Solutions"></x-import>
+<x-import component-from-global-scope="GeckoUI.CapabilityCard" vertical="marketing" title="Growth you can measure" description="Strategy, brand, performance and growth marketing, run by people who have led marketing for major regional brands." points="{{marketingPoints}}" href="CapMarketing.dc.html" link-label="Explore Marketing"></x-import>
+</div>
+</div>
+</section>
+
+<section style="padding: 96px 24px; background: var(--bg-surface); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle);">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px;">
+<div style="display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-end;">
+<x-import component-from-global-scope="GeckoUI.SectionHeader" eyebrow="02 / Work" title="Selected work" lede="A few projects across our three teams."></x-import>
+<x-import component-from-global-scope="GeckoUI.Button" variant="secondary" href="Work.dc.html" icon="arrowRight">All work</x-import>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;">
+<sc-for list="{{work}}" as="w" hint-placeholder-count="3">
+<a href="#" style="display: flex; flex-direction: column; gap: 16px; text-decoration: none; color: var(--text-primary); border-radius: 16px;">
+<div style="aspect-ratio: 4 / 3; border-radius: 28px; background-color: var(--bg-raised); background-image: radial-gradient(rgba(163,218,187,0.14) 1px, transparent 1.2px); background-size: 24px 24px; border: 1px solid var(--border-default); display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted);">[Project visual]</div>
+<div style="display: flex; flex-direction: column; gap: 8px;">
+<div><x-import component-from-global-scope="GeckoUI.Tag" tone="{{w.tone}}">{{w.team}}</x-import></div>
+<h3 style="margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 24px; line-height: 30px; letter-spacing: -0.01em;">[Client] · [Project name]</h3>
+<p style="margin: 0; font-size: 15px; line-height: 24px; color: var(--text-secondary);">[One line on what we did and the result]</p>
+</div>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="padding: 96px 24px;">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px; align-items: center;">
+<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 20px; align-items: flex-start;">
+<x-import component-from-global-scope="GeckoUI.Eyebrow">03 / Two ways to work with us</x-import>
+<h2 style="margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 46px; line-height: 50px; letter-spacing: -0.02em;">A retainer for brands. Equity for startups.</h2>
+<p style="margin: 0; max-width: 560px; font-size: 19px; line-height: 30px; color: var(--text-secondary);">Established companies retain us for ongoing marketing and delivery. Selected startups can partner with us for equity and get the support they need to launch before they can pay for an agency.</p>
+<x-import component-from-global-scope="GeckoUI.Button" variant="ghost" href="About.dc.html" icon="arrowUpRight">How equity partnerships work</x-import>
+</div>
+<div style="flex: 1 1 440px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 32px; border-radius: 16px; background: var(--bg-surface); border: 1px solid var(--border-default);">
+<span style="font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted);">For brands</span>
+<h3 style="margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 26px; line-height: 30px;">Retainer</h3>
+<p style="margin: 0; font-size: 15px; line-height: 24px; color: var(--text-secondary);">Ongoing marketing, creative and delivery from one team, on a monthly retainer.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 32px; border-radius: 16px; background: var(--bg-brand-deep); border: 1px solid var(--forest-700); box-shadow: var(--shadow-glow);">
+<span style="font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-on-brand-accent);">For startups</span>
+<h3 style="margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 26px; line-height: 30px; color: var(--text-on-brand);">Equity partnership</h3>
+<p style="margin: 0; font-size: 15px; line-height: 24px; color: var(--text-on-brand-muted);">Marketing, creative and technology in exchange for equity, from launch through scale.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section style="padding: 96px 24px; border-top: 1px solid var(--border-subtle);">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px;">
+<x-import component-from-global-scope="GeckoUI.SectionHeader" eyebrow="04 / How we work" title="From brief to growth" lede="One process across creative, technology and marketing, so nothing gets lost between teams."></x-import>
+<x-import component-from-global-scope="GeckoUI.ProcessSteps" steps="{{steps}}"></x-import>
+</div>
+</section>
+
+<section style="padding: 32px 24px 96px;">
+<div style="max-width: 1200px; margin: 0 auto;">
+<x-import component-from-global-scope="GeckoUI.CTABand" eyebrow="Start a project" title="Have something to build?" body="Tell us what you are working on and which team you need. We will set up a first call." action="{{ctaAction}}"></x-import>
+</div>
+</section>
+
+<x-import component-from-global-scope="GeckoUI.Footer" tagline="Creative, technology and marketing under one roof." columns="{{footerCols}}" legal="© 2026 Gecko Solutions" locations="UAE · Egypt"></x-import>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      navLinks: [{ label: 'Capabilities', href: 'CapTech.dc.html' }, { label: 'Work', href: 'Work.dc.html' }, { label: 'About', href: 'About.dc.html' }, { label: 'Insights', href: 'Insights.dc.html' }, { label: 'Contact', href: 'Contact.dc.html' }],
+      navCta: { label: 'Start a project', href: 'Contact.dc.html' },
+      heroPrimary: { label: 'Start a project', href: 'Contact.dc.html' },
+      heroSecondary: { label: 'See our work', href: 'Work.dc.html' },
+      creativePoints: ['Campaign concepts', 'AI-assisted video production', 'Content at scale'],
+      techPoints: ['Community and owner apps', 'Operations and FM platforms', 'Custom builds'],
+      marketingPoints: ['Brand strategy', 'Performance marketing', 'Go-to-market'],
+      work: [
+        { team: 'AI Creative & Production', tone: 'creative' },
+        { team: 'Tech Solutions', tone: 'tech' },
+        { team: 'Marketing Solutions', tone: 'marketing' }
+      ],
+      steps: [
+        { title: 'Discover', body: 'We start with the business goal and the people it serves, then agree what success looks like.' },
+        { title: 'Design', body: 'Ideas, flows and identities, tested early with real users and real content.' },
+        { title: 'Build', body: 'Production-grade creative and software, shipped in short, visible cycles.' },
+        { title: 'Grow', body: 'Launch, measure and improve, with marketing and product working from the same numbers.' }
+      ],
+      ctaAction: { label: 'Book a call', href: 'Contact.dc.html' },
+      footerCols: [
+        { title: 'Capabilities', links: [{ label: 'AI Creative & Production', href: 'CapCreative.dc.html' }, { label: 'Tech Solutions', href: 'CapTech.dc.html' }, { label: 'Marketing Solutions', href: 'CapMarketing.dc.html' }] },
+        { title: 'Company', links: [{ label: 'About', href: 'About.dc.html' }, { label: 'Work', href: 'Work.dc.html' }, { label: 'Insights', href: 'Insights.dc.html' }, { label: 'Contact', href: 'Contact.dc.html' }] }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

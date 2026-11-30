@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gecko Admin — Settings</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="gecko-tokens.css">
+<link rel="stylesheet" href="ds/geckoui/components/bundle.css">
+<script src="ds/geckoui/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#22714A}a:hover{color:#07543F}
+</style>
+</helmet>
+<div data-theme="light" style="width: 100%; min-height: 900px; display: flex; flex-wrap: wrap; background: var(--bg-raised); color: var(--text-primary); font-family: var(--font-sans);">
+<aside style="flex: 1 1 232px; max-width: 260px; box-sizing: border-box; background: var(--bg-brand-deep); padding: 24px 16px; display: flex; flex-direction: column; gap: 28px;">
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 0 6px;">
+<x-import component-from-global-scope="GeckoUI.Logo" variant="full" tone="dark" height="{{logoH}}"></x-import>
+<span style="font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-on-brand-accent);">Admin</span>
+</div>
+<nav aria-label="Admin" style="display: flex; flex-direction: column; gap: 4px;"><a href="AdminLeads.dc.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 14px; border-radius: 10px; text-decoration: none; font-size: 15px; font-weight: 500; color: var(--text-on-brand-muted);"><x-import component-from-global-scope="GeckoUI.Icon" name="mail" size="{{iconS}}"></x-import>Leads</a><a href="AdminContent.dc.html" aria-current="false" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 14px; border-radius: 10px; text-decoration: none; font-size: 15px; font-weight: 500; color: var(--text-on-brand-muted);"><x-import component-from-global-scope="GeckoUI.Icon" name="layers" size="{{iconS}}"></x-import>Content</a><a href="AdminSettings.dc.html" aria-current="page" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 14px; border-radius: 10px; text-decoration: none; font-size: 15px; font-weight: 500; background: var(--forest-700); color: var(--white);"><x-import component-from-global-scope="GeckoUI.Icon" name="menu" size="{{iconS}}"></x-import>Settings</a></nav>
+<div style="margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 12px 6px 0; border-top: 1px solid rgba(207,230,217,0.16);">
+<span style="width: 36px; height: 36px; border-radius: 9999px; background: var(--mint-500); color: var(--ink-950); display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700;">RK</span>
+<div style="display: flex; flex-direction: column;"><span style="font-size: 14px; font-weight: 600; color: var(--text-on-brand);">Ramy Khater</span><span style="font-size: 12px; color: var(--text-on-brand-muted);">Admin</span></div>
+</div>
+</aside>
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 28px 32px 40px; display: flex; flex-direction: column; gap: 24px;">
+<header style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between;">
+<h1 style="margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 32px; line-height: 38px; letter-spacing: -0.015em;">Settings</h1>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;"></div>
+</header>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start;">
+<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 20px;">
+<section style="background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 20px;">
+<h2 style="margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 20px; line-height: 26px;">Company details</h2>
+<p style="margin: 0; margin-top: -10px; font-size: 14px; color: var(--text-muted);">Shown on the Contact and About pages and in the footer.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px;">
+<x-import component-from-global-scope="GeckoUI.TextField" label="Contact email" type="email" placeholder="hello@your-domain"></x-import>
+<x-import component-from-global-scope="GeckoUI.TextField" label="Phone" type="tel" optional="{{yes}}"></x-import>
+<x-import component-from-global-scope="GeckoUI.TextField" label="UAE city" placeholder="City"></x-import>
+<x-import component-from-global-scope="GeckoUI.TextField" label="Egypt city" placeholder="City"></x-import>
+</div>
+</section>
+<section style="background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 20px;">
+<h2 style="margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 20px; line-height: 26px;">Where briefs go</h2>
+<p style="margin: 0; margin-top: -10px; font-size: 14px; color: var(--text-muted);">Each brief lands in Leads and is emailed to the team it names.</p>
+<x-import component-from-global-scope="GeckoUI.TextField" label="AI Creative &amp; Production" type="email" placeholder="creative@your-domain"></x-import>
+<x-import component-from-global-scope="GeckoUI.TextField" label="Tech Solutions" type="email" placeholder="tech@your-domain"></x-import>
+<x-import component-from-global-scope="GeckoUI.TextField" label="Marketing Solutions" type="email" placeholder="marketing@your-domain"></x-import>
+<x-import component-from-global-scope="GeckoUI.TextField" label="Not sure yet" type="email" placeholder="hello@your-domain"></x-import>
+</section>
+<section style="background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 20px;">
+<h2 style="margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 20px; line-height: 26px;">Social links</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px;">
+<x-import component-from-global-scope="GeckoUI.TextField" label="LinkedIn" placeholder="linkedin.com/company/…"></x-import>
+<x-import component-from-global-scope="GeckoUI.TextField" label="Instagram" optional="{{yes}}" placeholder="instagram.com/…"></x-import>
+</div>
+</section>
+</div>
+<section style="flex: 1 1 400px; min-width: 0; background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 20px;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px;"><h2 style="margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 20px; line-height: 26px;">Users and roles</h2><x-import component-from-global-scope="GeckoUI.Button" variant="secondary" size="sm">Invite user</x-import></div>
+<sc-for list="{{users}}" as="u" hint-placeholder-count="4">
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--border-subtle);">
+<span style="width: 36px; height: 36px; border-radius: 9999px; background: var(--bg-raised); border: 1px solid var(--border-default); display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: var(--text-secondary); flex-shrink: 0;">{{u.initials}}</span>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column;"><span style="font-size: 15px; font-weight: 600;">{{u.name}}</span><span style="font-size: 13px; color: var(--text-muted);">{{u.scope}}</span></div>
+<span style="{{u.pill}}">{{u.role}}</span>
+</div>
+</sc-for>
+<div style="padding: 16px; border-radius: 10px; background: var(--bg-raised); display: flex; flex-direction: column; gap: 6px;">
+<span style="font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted);">Roles</span>
+<span style="font-size: 14px; line-height: 22px; color: var(--text-secondary);"><strong style="color: var(--text-primary);">Admin</strong>: everything, including users and settings.<br><strong style="color: var(--text-primary);">Editor</strong>: leads and content for their team.<br><strong style="color: var(--text-primary);">Viewer</strong>: read-only.</span>
+</div>
+</section>
+</div>
+<div style="display: flex; justify-content: flex-end;"><x-import component-from-global-scope="GeckoUI.Button" variant="primary">Save changes</x-import></div>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
+var BASE = 'display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 9999px; font-family: var(--font-sans); font-size: 14px; font-weight: 500; cursor: pointer; ';
+function chip(on) { return BASE + (on ? 'background: var(--forest-700); color: var(--white); border: 1px solid var(--forest-700);' : 'background: var(--bg-surface); color: var(--text-secondary); border: 1px solid var(--border-default);'); }
+var STATUS = { new: { label: 'New', style: 'background: #E9F3EE; color: #22714A;' }, contacted: { label: 'Contacted', style: 'background: #E6F1FB; color: #1D6AA5;' }, won: { label: 'Won', style: 'background: #07543F; color: #FFFFFF;' }, lost: { label: 'Lost', style: 'background: #E9EEEA; color: #3E4B45;' }, draft: { label: 'Draft', style: 'background: #FDF3E1; color: #8A5A00;' }, published: { label: 'Published', style: 'background: #E9F3EE; color: #22714A;' } };
+var PILL = 'display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 9999px; font-size: 12px; font-weight: 600; ';
+var TEAM = { creative: { label: 'AI Creative & Production', tone: 'creative' }, tech: { label: 'Tech Solutions', tone: 'tech' }, marketing: { label: 'Marketing Solutions', tone: 'marketing' }, unsure: { label: 'Not sure yet', tone: 'neutral' } };
+
+class Component extends DCLogic {
+
+  renderVals() {
+    var self = this, s = this.state || {};
+    return {
+      yes: true, iconS: 20, logoH: 22,
+      
+      users: [
+        { initials: 'RK', name: 'Ramy Khater', scope: 'All teams', role: 'Admin', pill: PILL + 'background: #07543F; color: #FFFFFF;' },
+        { initials: '—', name: '[Name]', scope: 'AI Creative & Production', role: 'Editor', pill: PILL + 'background: #EFECFD; color: #5B45C8;' },
+        { initials: '—', name: '[Name]', scope: 'Tech Solutions', role: 'Editor', pill: PILL + 'background: #E6F1FB; color: #1D6AA5;' },
+        { initials: '—', name: '[Name]', scope: 'Marketing Solutions', role: 'Editor', pill: PILL + 'background: #FDEEE9; color: #B4462A;' }
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>
